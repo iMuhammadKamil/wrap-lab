@@ -1,18 +1,24 @@
 import type { Metadata } from "next";
-import { Poppins } from "next/font/google";
+import { Bricolage_Grotesque, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 
-const poppins = Poppins({
-  variable: "--font-poppins",
+const plusJakarta = Plus_Jakarta_Sans({
+  variable: "--font-sans",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
+  weight: ["400", "500", "600", "700", "800"],
+});
+
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-display",
+  subsets: ["latin"],
+  weight: ["600", "700", "800"],
 });
 
 export const metadata: Metadata = {
-  title: "OrderHub — Your restaurant, online in minutes",
+  title: "OrderHub — Fresh Food & Custom Restaurant Storefronts",
   description:
-    "OrderHub is a multi-tenant ordering SaaS. Browse restaurants, view menus, and order online for home delivery.",
+    "OrderHub is a multi-tenant ordering platform. Browse local restaurants, customize your meal, and order online for fast delivery.",
   keywords: [
     "OrderHub",
     "food delivery",
@@ -33,11 +39,11 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <meta name="theme-color" content="#333333" />
-        <meta name="msapplication-navbutton-color" content="#333333" />
-        <meta name="apple-mobile-web-app-status-bar-style" content="#333333" />
+        <meta name="theme-color" content="#1A1412" />
+        <meta name="msapplication-navbutton-color" content="#1A1412" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="#1A1412" />
       </head>
-      <body className={`${poppins.variable} font-[family-name:var(--font-poppins)] antialiased`}>
+      <body className={`${plusJakarta.variable} ${bricolage.variable} font-sans antialiased`}>
         {children}
         <Toaster />
       </body>

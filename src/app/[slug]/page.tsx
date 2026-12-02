@@ -354,7 +354,7 @@ function CategoryNav({ categories, activeCategory, onSelect }: { categories: Cat
         <div className="max-w-7xl mx-auto relative w-full">
           <div className="flex items-center gap-2 sm:gap-2.5 md:gap-3 overflow-x-auto scrollbar-hide py-2.5 sm:py-3 px-4 sm:px-8 md:px-10" style={{ justifyContent: "center" }}>
             {categories.map((cat) => (
-              <button key={cat.id} onClick={() => onSelect(cat.name)} className={"flex items-center gap-1.5 px-3 sm:px-5 py-2 rounded-xl text-sm font-medium whitespace-nowrap transition-all duration-200 cursor-pointer " + (activeCategory === cat.name ? "bg-[var(--s)] text-[var(--p)] shadow-md" : "bg-white text-[var(--s)] hover:bg-gray-100 border border-gray-200")}>
+              <button key={cat.id} onClick={() => onSelect(cat.name)} className={"flex items-center gap-1.5 px-3.5 sm:px-5 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition-all duration-200 cursor-pointer active:scale-95 " + (activeCategory === cat.name ? "bg-[var(--s)] text-[var(--p)] shadow-md" : "bg-white text-[var(--s)] hover:bg-stone-100 border border-stone-200")}>
                 <span className="text-base">{cat.icon}</span><span>{cat.name}</span>
               </button>
             ))}
@@ -418,7 +418,7 @@ function MenuItemCard({ item, onOpenDetail, onQuickAdd, onDecrement, currency }:
               <button onClick={() => onQuickAdd(item)} className="w-7 h-7 rounded-full bg-[var(--p)] hover:bg-[var(--p-dark)] text-[var(--p-text)] flex items-center justify-center cursor-pointer transition-colors"><Plus className="w-3.5 h-3.5" /></button>
             </div>
           ) : (
-            <button onClick={() => onQuickAdd(item)} className="px-3.5 py-1.5 bg-[var(--p)] text-[var(--p-text)] text-xs sm:text-sm font-bold rounded-full hover:bg-[var(--p-dark)] transition-colors duration-200 cursor-pointer shadow-xs">Add to Cart</button>
+            <button onClick={() => onQuickAdd(item)} className="px-4 py-2 bg-[var(--p)] text-[var(--p-text)] text-xs sm:text-sm font-bold rounded-full hover:bg-[var(--p-dark)] active:scale-95 transition-all duration-200 cursor-pointer shadow-sm">Add to Cart</button>
           )}
         </div>
       </div>
@@ -1217,7 +1217,7 @@ export default function TenantStorefrontPage() {
   const loc = cityFromAddress(tenant.address);
 
   return (
-    <div className="min-h-screen bg-white flex flex-col" style={vars}>
+    <div className="min-h-screen bg-[#FFFBF5] flex flex-col" style={vars}>
       <AnimatePresence>{showAppBanner && <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.3 }}><AppDownloadBanner onClose={() => setShowAppBanner(false)} /></motion.div>}</AnimatePresence>
       <div className="w-full relative z-[10]">
         <Navbar tenant={tenant} onMenuToggle={() => setMenuOpen(true)} onCartToggle={openCart} searchValue={searchValue} onSearchChange={setSearchValue} searchFocused={searchFocused} onSearchFocus={() => setSearchFocused(true)} user={user} onAuthClick={() => setAuthOpen(true)} />

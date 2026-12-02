@@ -102,27 +102,27 @@ export default function PlatformLandingPage() {
       : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3";
 
   return (
-    <div className="min-h-screen bg-[#fafaf9] text-stone-900 flex flex-col pb-20 sm:pb-0">
-      <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-stone-200/70">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-3">
+    <div className="min-h-screen bg-[#FFFBF5] text-[#1A1412] flex flex-col pb-20 sm:pb-0">
+      <header className="sticky top-0 z-50 bg-[#FFFBF5]/90 backdrop-blur-md border-b border-amber-900/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-15 sm:h-16 flex items-center justify-between gap-3">
           <a href="/" className="flex items-center gap-2.5 cursor-pointer group">
-            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-stone-950 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
-              <UtensilsCrossed className="w-4 h-4 text-amber-400" />
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center shadow-md shadow-orange-500/20 group-hover:scale-105 transition-transform">
+              <UtensilsCrossed className="w-4 h-4 text-white" />
             </div>
-            <span className="text-lg sm:text-xl font-extrabold tracking-tight text-stone-900">
-              OrderHub
+            <span className="font-display text-lg sm:text-xl font-extrabold tracking-tight text-[#1A1412]">
+              Order<span className="text-orange-600">Hub</span>
             </span>
           </a>
           <div className="flex items-center gap-2 sm:gap-3">
             <a
               href="/login"
-              className="px-3 py-2 text-xs sm:text-sm font-semibold text-stone-600 hover:text-stone-950 transition-colors cursor-pointer"
+              className="px-3.5 py-2 text-xs sm:text-sm font-semibold text-stone-700 hover:text-orange-600 transition-colors cursor-pointer"
             >
               Login
             </a>
             <a
               href="/signup"
-              className="px-3.5 sm:px-5 py-2 sm:py-2.5 bg-stone-950 text-white text-xs sm:text-sm font-semibold rounded-full hover:bg-stone-800 transition-all cursor-pointer shadow-sm whitespace-nowrap"
+              className="px-4 sm:px-5 py-2 sm:py-2.5 bg-gradient-to-r from-[#1A1412] to-stone-800 text-white text-xs sm:text-sm font-bold rounded-full hover:from-orange-600 hover:to-amber-600 transition-all cursor-pointer shadow-sm active:scale-95 whitespace-nowrap"
             >
               Launch Store
             </a>
@@ -132,24 +132,24 @@ export default function PlatformLandingPage() {
 
       <main className="flex-1">
         {/* Split Editorial Hero */}
-        <section className="relative bg-[#111113] text-white overflow-hidden border-b border-white/10">
+        <section className="relative bg-[#1A1412] text-white overflow-hidden border-b border-amber-500/15">
           <div
             className="absolute inset-0 pointer-events-none"
             style={{
               background:
-                "radial-gradient(ellipse 65% 65% at 75% 25%, rgba(245,158,11,0.16), transparent 60%), radial-gradient(ellipse 50% 50% at 15% 80%, rgba(215,181,26,0.10), transparent 60%)",
+                "radial-gradient(ellipse 65% 65% at 75% 25%, rgba(234,88,12,0.22), transparent 60%), radial-gradient(ellipse 50% 50% at 15% 80%, rgba(245,158,11,0.16), transparent 60%)",
             }}
           />
           <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 lg:py-20">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
               {/* Left Copy */}
               <div className="lg:col-span-6 text-center lg:text-left">
-                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-400/10 border border-amber-400/25 text-[11px] sm:text-xs font-semibold uppercase tracking-widest text-amber-300 mb-5">
-                  <Store className="w-3.5 h-3.5" /> Direct Restaurant Ordering
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-500/15 border border-orange-400/30 text-[11px] sm:text-xs font-bold uppercase tracking-widest text-amber-300 mb-5">
+                  <Store className="w-3.5 h-3.5 text-orange-400" /> Direct Restaurant Ordering
                 </div>
-                <h1 className="text-3xl sm:text-5xl lg:text-[3.4rem] font-extrabold tracking-tight leading-[1.08]">
+                <h1 className="font-display text-3xl sm:text-5xl lg:text-[3.5rem] font-extrabold tracking-tight leading-[1.06]">
                   Fresh local food,{" "}
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-amber-400 to-orange-400">
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-orange-400 to-rose-400">
                     delivered direct
                   </span>
                 </h1>
@@ -160,13 +160,13 @@ export default function PlatformLandingPage() {
                 <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3 mt-7">
                   <a
                     href="#restaurants"
-                    className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-amber-400 text-stone-950 font-bold text-sm sm:text-base rounded-full hover:bg-amber-300 transition-all cursor-pointer shadow-lg shadow-amber-400/20"
+                    className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 text-white font-bold text-sm sm:text-base rounded-full hover:brightness-110 active:scale-[0.98] transition-all cursor-pointer shadow-lg shadow-orange-500/30"
                   >
                     Explore Restaurants <ArrowRight className="w-4 h-4" />
                   </a>
                   <a
                     href="/signup"
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-white/10 text-white font-semibold text-sm sm:text-base rounded-full hover:bg-white/15 border border-white/15 transition-colors cursor-pointer"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-white/10 text-white font-semibold text-sm sm:text-base rounded-full hover:bg-white/20 border border-white/20 active:scale-[0.98] transition-all cursor-pointer backdrop-blur-sm"
                   >
                     Create Your Store
                   </a>
@@ -271,10 +271,10 @@ export default function PlatformLandingPage() {
                 key={chip.id}
                 onClick={() => setActiveFilter(chip.id)}
                 className={
-                  "px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all cursor-pointer " +
+                  "px-4 py-2 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition-all cursor-pointer active:scale-95 " +
                   (activeFilter === chip.id
-                    ? "bg-stone-950 text-white shadow-sm"
-                    : "bg-white text-stone-600 border border-stone-200 hover:bg-stone-100")
+                    ? "bg-gradient-to-r from-orange-600 to-amber-500 text-white shadow-md shadow-orange-500/20"
+                    : "bg-white text-stone-700 border border-amber-900/10 hover:border-orange-400 hover:text-orange-600")
                 }
               >
                 {chip.label}
@@ -434,13 +434,13 @@ export default function PlatformLandingPage() {
                 <div className="pt-2 flex flex-wrap gap-3">
                   <a
                     href="/signup"
-                    className="inline-flex items-center gap-2 px-6 py-3 bg-amber-400 text-stone-950 font-bold text-sm rounded-full hover:bg-amber-300 transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-2 px-6 py-3.5 bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 text-white font-bold text-sm rounded-full hover:brightness-110 active:scale-95 transition-all cursor-pointer shadow-lg shadow-orange-500/25"
                   >
                     Start Building Free <ArrowRight className="w-4 h-4" />
                   </a>
                   <a
                     href="/login"
-                    className="inline-flex items-center gap-2 px-6 py-3 bg-white/10 text-white font-semibold text-sm rounded-full hover:bg-white/15 border border-white/15 transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-2 px-6 py-3.5 bg-white/10 text-white font-semibold text-sm rounded-full hover:bg-white/20 border border-white/20 active:scale-95 transition-all cursor-pointer"
                   >
                     Owner Sign In
                   </a>
