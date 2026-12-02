@@ -1,7 +1,17 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { ArrowRight, Clock, MapPin, Search, Sparkles, Store, UtensilsCrossed } from "lucide-react";
+import {
+  ArrowRight,
+  CheckCircle2,
+  Clock,
+  MapPin,
+  Search,
+  Sparkles,
+  Star,
+  Store,
+  UtensilsCrossed,
+} from "lucide-react";
 
 interface Restaurant {
   id: string;
@@ -80,10 +90,10 @@ export default function PlatformLandingPage() {
 
   return (
     <div className="min-h-screen bg-[#fafaf9] text-stone-900 flex flex-col">
-      <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-stone-200/80">
+      <header className="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-stone-200/70">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-          <a href="/" className="flex items-center gap-2.5 cursor-pointer">
-            <div className="w-9 h-9 rounded-xl bg-stone-900 flex items-center justify-center shadow-sm">
+          <a href="/" className="flex items-center gap-2.5 cursor-pointer group">
+            <div className="w-9 h-9 rounded-xl bg-stone-950 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
               <UtensilsCrossed className="w-4 h-4 text-amber-400" />
             </div>
             <span className="text-lg sm:text-xl font-extrabold tracking-tight text-stone-900">
@@ -93,13 +103,13 @@ export default function PlatformLandingPage() {
           <div className="flex items-center gap-2 sm:gap-3">
             <a
               href="/login"
-              className="px-3.5 py-2 text-sm font-semibold text-stone-600 hover:text-stone-900 transition-colors cursor-pointer"
+              className="px-3.5 py-2 text-sm font-semibold text-stone-600 hover:text-stone-950 transition-colors cursor-pointer"
             >
               Restaurant Login
             </a>
             <a
               href="/signup"
-              className="px-4 sm:px-5 py-2.5 bg-stone-900 text-white text-sm font-semibold rounded-full hover:bg-stone-800 transition-colors cursor-pointer shadow-sm"
+              className="px-4 sm:px-5 py-2.5 bg-stone-950 text-white text-sm font-semibold rounded-full hover:bg-stone-800 transition-all cursor-pointer shadow-sm"
             >
               Launch Storefront
             </a>
@@ -108,42 +118,112 @@ export default function PlatformLandingPage() {
       </header>
 
       <main className="flex-1">
-        <section className="relative bg-[#141416] text-white overflow-hidden">
+        {/* Split Editorial Hero */}
+        <section className="relative bg-[#111113] text-white overflow-hidden border-b border-white/10">
           <div
-            className="absolute inset-0 pointer-events-none opacity-60"
+            className="absolute inset-0 pointer-events-none"
             style={{
               background:
-                "radial-gradient(ellipse 70% 60% at 50% 0%, rgba(215,181,26,0.18), transparent 65%)",
+                "radial-gradient(ellipse 65% 65% at 75% 25%, rgba(245,158,11,0.16), transparent 60%), radial-gradient(ellipse 50% 50% at 15% 80%, rgba(215,181,26,0.10), transparent 60%)",
             }}
           />
-          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 text-center">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-semibold uppercase tracking-widest text-amber-300 mb-6">
-              <Store className="w-3.5 h-3.5" /> Restaurant Commerce Platform
-            </div>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1] max-w-3xl mx-auto">
-              Order local favorites or{" "}
-              <span className="text-amber-400">launch your own restaurant</span>
-            </h1>
-            <p className="text-stone-300 text-base sm:text-lg mt-5 max-w-xl mx-auto leading-relaxed">
-              Browse live restaurant menus below, or create a custom branded ordering storefront for your kitchen in under a minute.
-            </p>
-            <div className="flex flex-wrap items-center justify-center gap-3 mt-8">
-              <a
-                href="/signup"
-                className="inline-flex items-center gap-2 px-7 py-3.5 bg-amber-400 text-stone-950 font-bold text-sm sm:text-base rounded-full hover:bg-amber-300 transition-colors cursor-pointer shadow-lg shadow-amber-400/20"
-              >
-                Create your storefront <ArrowRight className="w-4 h-4" />
-              </a>
-              <a
-                href="#restaurants"
-                className="inline-flex items-center gap-2 px-6 py-3.5 bg-white/10 text-white font-semibold text-sm sm:text-base rounded-full hover:bg-white/15 border border-white/15 transition-colors cursor-pointer"
-              >
-                Browse Restaurants
-              </a>
+          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+              {/* Left Copy */}
+              <div className="lg:col-span-6 text-center lg:text-left">
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-400/10 border border-amber-400/25 text-xs font-semibold uppercase tracking-widest text-amber-300 mb-6">
+                  <Store className="w-3.5 h-3.5" /> Multi-Restaurant Ordering Platform
+                </div>
+                <h1 className="text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold tracking-tight leading-[1.08]">
+                  Fresh local food,{" "}
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-amber-400 to-orange-400">
+                    delivered direct
+                  </span>
+                </h1>
+                <p className="text-stone-300 text-base sm:text-lg mt-5 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                  Explore handcrafted wraps, sizzling shawarmas, and chilled drinks from local kitchens — or build your own branded restaurant storefront in minutes.
+                </p>
+
+                <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 mt-8">
+                  <a
+                    href="#restaurants"
+                    className="inline-flex items-center gap-2 px-7 py-3.5 bg-amber-400 text-stone-950 font-bold text-sm sm:text-base rounded-full hover:bg-amber-300 transition-all cursor-pointer shadow-lg shadow-amber-400/20"
+                  >
+                    Explore Restaurants <ArrowRight className="w-4 h-4" />
+                  </a>
+                  <a
+                    href="/signup"
+                    className="inline-flex items-center gap-2 px-6 py-3.5 bg-white/10 text-white font-semibold text-sm sm:text-base rounded-full hover:bg-white/15 border border-white/15 transition-colors cursor-pointer"
+                  >
+                    Create Your Store
+                  </a>
+                </div>
+
+                <div className="mt-9 pt-7 border-t border-white/10 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2.5 text-xs sm:text-sm text-stone-400">
+                  <span className="inline-flex items-center gap-1.5">
+                    <CheckCircle2 className="w-4 h-4 text-amber-400" /> Zero commission fees
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <Clock className="w-4 h-4 text-amber-400" /> 25–35 min delivery
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <Star className="w-4 h-4 text-amber-400 fill-amber-400" /> 4.8+ rated kitchens
+                  </span>
+                </div>
+              </div>
+
+              {/* Right Food Photography Mosaic */}
+              <div className="lg:col-span-6">
+                <div className="grid grid-cols-12 gap-3 sm:gap-4 items-stretch">
+                  <div className="col-span-7 relative rounded-3xl overflow-hidden border border-white/10 shadow-2xl aspect-[4/5]">
+                    <img
+                      src="/images/deal.jpg"
+                      alt="Signature Arabian Feast"
+                      className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
+                    <div className="absolute bottom-4 left-4 right-4">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-400 text-stone-950 text-[11px] font-bold">
+                        <Star className="w-3 h-3 fill-stone-950" /> 4.9 Chef&apos;s Pick
+                      </span>
+                      <p className="text-white font-bold text-base sm:text-lg mt-1.5 leading-snug">
+                        Handcrafted Wraps &amp; Platters
+                      </p>
+                      <p className="text-white/75 text-xs">Freshly grilled to order</p>
+                    </div>
+                  </div>
+
+                  <div className="col-span-5 flex flex-col gap-3 sm:gap-4">
+                    <div className="relative flex-1 rounded-2xl overflow-hidden border border-white/10 shadow-xl min-h-[140px]">
+                      <img
+                        src="/images/cheese-shawarma.jpg"
+                        alt="Melted Cheese Shawarma"
+                        className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+                      <p className="absolute bottom-3 left-3 right-3 text-white font-bold text-xs sm:text-sm">
+                        Cheese Shawarma
+                      </p>
+                    </div>
+                    <div className="relative flex-1 rounded-2xl overflow-hidden border border-white/10 shadow-xl min-h-[140px]">
+                      <img
+                        src="/images/drink-blueberry.jpg"
+                        alt="Blueberry Mojito"
+                        className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+                      <p className="absolute bottom-3 left-3 right-3 text-white font-bold text-xs sm:text-sm">
+                        Crafted Beverages
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </section>
 
+        {/* Featured Restaurants */}
         <section id="restaurants" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-10">
             <div>
@@ -161,7 +241,7 @@ export default function PlatformLandingPage() {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search restaurant or area..."
-                className="w-full pl-10 pr-4 py-2.5 rounded-full bg-white border border-stone-200 text-sm outline-none focus:border-stone-900 transition-colors"
+                className="w-full pl-10 pr-4 py-2.5 rounded-full bg-white border border-stone-200 text-sm outline-none focus:border-stone-900 transition-colors shadow-xs"
               />
             </div>
           </div>
@@ -205,7 +285,7 @@ export default function PlatformLandingPage() {
                   <a
                     key={r.id}
                     href={"/" + r.slug}
-                    className="group bg-white rounded-2xl overflow-hidden border border-stone-200/90 shadow-sm hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 flex flex-col cursor-pointer"
+                    className="group bg-white rounded-2xl overflow-hidden border border-stone-200/90 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col cursor-pointer"
                   >
                     <div className="relative aspect-[16/9] bg-stone-900 overflow-hidden">
                       <img
@@ -213,7 +293,7 @@ export default function PlatformLandingPage() {
                         alt={r.name}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
                       <div className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-white/95 backdrop-blur text-[11px] font-semibold text-stone-800 flex items-center gap-1 shadow-sm">
                         <Clock className="w-3 h-3 text-stone-600" />
                         25–35 min
@@ -256,7 +336,7 @@ export default function PlatformLandingPage() {
                           <span className="truncate">{r.address}</span>
                         </p>
                       )}
-                      <div className="mt-auto pt-4 flex items-center justify-between border-t border-stone-100 mt-4">
+                      <div className="pt-4 flex items-center justify-between border-t border-stone-100 mt-4">
                         <span className="text-xs font-mono text-stone-400">/{r.slug}</span>
                         <span
                           className="inline-flex items-center gap-1.5 text-sm font-bold transition-all group-hover:gap-2.5"
@@ -273,6 +353,7 @@ export default function PlatformLandingPage() {
           )}
         </section>
 
+        {/* 3-Step Platform Strip */}
         <section className="border-t border-stone-200/80 bg-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-amber-600 mb-2">
@@ -299,7 +380,10 @@ export default function PlatformLandingPage() {
                   desc: "Customers browse, customize add-ons, apply coupons, and place orders directly with you.",
                 },
               ].map((item) => (
-                <div key={item.step} className="p-6 rounded-2xl bg-[#fafaf9] border border-stone-200/80">
+                <div
+                  key={item.step}
+                  className="p-6 rounded-2xl bg-[#fafaf9] border border-stone-200/80 hover:border-stone-300 transition-colors"
+                >
                   <span className="text-xs font-extrabold tracking-widest text-amber-600">
                     STEP {item.step}
                   </span>
@@ -315,7 +399,7 @@ export default function PlatformLandingPage() {
       <footer className="border-t border-stone-200 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 flex flex-col sm:flex-row items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <div className="w-7 h-7 rounded-lg bg-stone-900 flex items-center justify-center">
+            <div className="w-7 h-7 rounded-lg bg-stone-950 flex items-center justify-center">
               <UtensilsCrossed className="w-3.5 h-3.5 text-amber-400" />
             </div>
             <span className="font-extrabold text-stone-900 text-sm">OrderHub</span>

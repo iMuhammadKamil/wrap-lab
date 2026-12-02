@@ -299,15 +299,15 @@ function HeroBanner({ onCtaClick, loc }: { onCtaClick: (cta: string) => void; lo
       <div className="flex transition-transform duration-700 ease-[cubic-bezier(0.25,0.46,0.45,0.94)]" style={{ transform: `translateX(-${current * 100}%)` }}>
         {BANNER_DATA.map((b, i) => (
           <div key={i} className="w-full shrink-0 relative overflow-hidden">
-            <div className={"relative w-full aspect-[1920/500] bg-gradient-to-r " + b.bg}>
-              <img src={b.image} alt={b.title} className="absolute inset-0 w-full h-full object-cover opacity-40" />
-              <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/20 to-black/60" />
+            <div className={"relative w-full aspect-[16/7] sm:aspect-[1920/540] bg-gradient-to-r " + b.bg}>
+              <img src={b.image} alt={b.title} className="absolute inset-0 w-full h-full object-cover opacity-70" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-black/50" />
               <div className="absolute inset-0 flex items-center justify-center">
-                <div className="text-center text-white px-4">
-                  <p className="text-xs sm:text-sm uppercase tracking-[0.3em] mb-2 opacity-80">{loc}&apos;s Favorite</p>
-                  <h2 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight">{b.title}</h2>
-                  <p className="text-sm sm:text-lg mt-2 opacity-70">{b.subtitle}</p>
-                  <button onClick={() => onCtaClick(b.cta)} className="mt-4 sm:mt-6 px-6 sm:px-8 py-2.5 sm:py-3 bg-[var(--p)] text-[var(--p-text)] font-bold text-sm sm:text-base rounded-full hover:bg-[var(--p-dark)] transition-colors duration-200 cursor-pointer">{b.cta}</button>
+                <div className="text-center text-white px-4 max-w-2xl">
+                  <span className="inline-block px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] mb-3">{loc}&apos;s Favorite</span>
+                  <h2 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight drop-shadow-md">{b.title}</h2>
+                  <p className="text-sm sm:text-lg mt-2 text-white/85 drop-shadow">{b.subtitle}</p>
+                  <button onClick={() => onCtaClick(b.cta)} className="mt-4 sm:mt-6 px-6 sm:px-8 py-2.5 sm:py-3 bg-[var(--p)] text-[var(--p-text)] font-bold text-sm sm:text-base rounded-full hover:bg-[var(--p-dark)] transition-all duration-200 cursor-pointer shadow-lg">{b.cta}</button>
                 </div>
               </div>
             </div>
@@ -327,16 +327,17 @@ function HeroBanner({ onCtaClick, loc }: { onCtaClick: (cta: string) => void; lo
 
 // ---- Offers Section ----
 function OffersSection({ offers, onOfferClick }: { offers: Offer[]; onOfferClick: (code: string) => void }) {
+  if (offers.length === 0) return null;
   return (
     <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6">
       <div className="flex gap-3 sm:gap-4 overflow-x-auto scrollbar-hide pb-2">
         {offers.map((o) => (
-          <button key={o.id} onClick={() => onOfferClick(o.code)} className="flex-shrink-0 flex items-center gap-3 px-4 sm:px-6 py-3 sm:py-4 bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200 rounded-2xl hover:shadow-md transition-all duration-200 cursor-pointer group min-w-[200px] sm:min-w-[260px]">
-            <span className="text-2xl sm:text-3xl">{o.icon}</span>
-            <div className="text-left">
-              <p className="font-bold text-sm sm:text-base text-gray-800 group-hover:text-[var(--p)] transition-colors">{o.title}</p>
-              <p className="text-xs text-gray-500 mt-0.5">{o.description}</p>
-              <p className="text-xs font-bold text-[var(--p)] mt-1">Code: {o.code}</p>
+          <button key={o.id} onClick={() => onOfferClick(o.code)} className="flex-shrink-0 flex items-center gap-3.5 px-4 sm:px-5 py-3.5 bg-white border border-stone-200/90 rounded-2xl hover:border-[var(--p)] hover:shadow-md transition-all duration-200 cursor-pointer group min-w-[230px] sm:min-w-[270px]">
+            <div className="w-11 h-11 rounded-xl bg-[var(--p-soft)] flex items-center justify-center text-2xl flex-shrink-0">{o.icon}</div>
+            <div className="text-left flex-1 min-w-0">
+              <p className="font-bold text-sm text-stone-900 group-hover:text-[var(--p)] transition-colors truncate">{o.title}</p>
+              <p className="text-xs text-stone-500 mt-0.5 truncate">{o.description}</p>
+              <span className="inline-block text-[11px] font-mono font-bold text-stone-700 bg-stone-100 border border-dashed border-stone-300 rounded px-2 py-0.5 mt-1.5">CODE: {o.code}</span>
             </div>
           </button>
         ))}
@@ -374,14 +375,14 @@ function MenuItemCard({ item, onOpenDetail, onQuickAdd, onDecrement, currency }:
   };
   return (
     <motion.div layout initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} whileHover={{ y: -4 }} transition={{ duration: 0.3 }}
-      className="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-lg transition-shadow duration-300 group">
-      <div className="relative aspect-[4/3] overflow-hidden bg-gray-100 cursor-pointer" onClick={() => onOpenDetail(item)}>
+      className="bg-white rounded-2xl overflow-hidden shadow-xs border border-stone-200/80 hover:shadow-xl transition-all duration-300 group flex flex-col">
+      <div className="relative aspect-[4/3] overflow-hidden bg-stone-100 cursor-pointer" onClick={() => onOpenDetail(item)}>
         {item.image && !imgError ? (
           <img
             src={item.image}
             alt={item.name}
             onError={() => setImgError(true)}
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
           />
         ) : (
           <>
@@ -389,33 +390,35 @@ function MenuItemCard({ item, onOpenDetail, onQuickAdd, onDecrement, currency }:
             <div className="absolute inset-0 flex items-center justify-center text-6xl select-none">{getCategoryEmoji(item.category.name)}</div>
           </>
         )}
+        <div className="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-black/25 to-transparent pointer-events-none" />
         {item.badge && (
-          <div className="absolute top-2 left-2">
-            <span className={"inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold " + (badgeColors[item.badge] || "bg-red-500 text-white")}>
+          <div className="absolute top-2.5 left-2.5">
+            <span className={"inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold shadow-sm " + (badgeColors[item.badge] || "bg-red-500 text-white")}>
               {item.badge === "Bestseller" && <Flame className="w-3 h-3" />}{item.badge === "Save 20%" && <Star className="w-3 h-3" />}{item.badge}
             </span>
           </div>
         )}
-        <div className="absolute bottom-2 right-2 opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300">
-          <button className="w-9 h-9 bg-white/90 backdrop-blur rounded-full flex items-center justify-center shadow-lg cursor-pointer hover:bg-white" aria-label="View details"><Eye className="w-4 h-4 text-gray-700" /></button>
+        <div className="absolute top-2.5 right-2.5 bg-white/95 backdrop-blur rounded-full px-2 py-0.5 flex items-center gap-1 shadow-sm">
+          <Star className="w-3 h-3 fill-[var(--p)] text-[var(--p)]" />
+          <span className="text-[11px] font-bold text-stone-800">{item.rating}</span>
+        </div>
+        <div className="absolute bottom-2.5 right-2.5 opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300">
+          <button className="w-8 h-8 bg-white/95 backdrop-blur rounded-full flex items-center justify-center shadow-md cursor-pointer hover:bg-white" aria-label="View details"><Eye className="w-4 h-4 text-stone-700" /></button>
         </div>
       </div>
-      <div className="p-3 sm:p-4">
-        <div className="flex items-start justify-between gap-2">
-          <h3 className="font-semibold text-sm sm:text-base text-gray-800 leading-tight cursor-pointer hover:text-[var(--p)] transition-colors" onClick={() => onOpenDetail(item)}>{item.name}</h3>
-          <div className="flex items-center gap-0.5 flex-shrink-0"><Star className="w-3.5 h-3.5 fill-[var(--p)] text-[var(--p)]" /><span className="text-xs font-medium text-gray-600">{item.rating}</span></div>
-        </div>
-        <p className="text-xs sm:text-sm text-gray-500 mt-1 line-clamp-2 leading-relaxed">{item.description}</p>
-        <div className="flex items-center justify-between mt-3">
-          <span className="font-bold text-base sm:text-lg text-gray-900">{currency} {item.price}</span>
+      <div className="p-4 flex-1 flex flex-col">
+        <h3 className="font-bold text-sm sm:text-base text-stone-900 leading-snug cursor-pointer hover:text-[var(--p)] transition-colors line-clamp-1" onClick={() => onOpenDetail(item)}>{item.name}</h3>
+        <p className="text-xs sm:text-sm text-stone-500 mt-1 line-clamp-2 leading-relaxed">{item.description}</p>
+        <div className="flex items-center justify-between mt-auto pt-3.5">
+          <span className="font-extrabold text-base sm:text-lg text-stone-900">{currency} {item.price}</span>
           {qty > 0 ? (
-            <div className="flex items-center gap-1">
-              <button onClick={() => onDecrement(item)} className="w-7 h-7 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center cursor-pointer transition-colors"><Minus className="w-3.5 h-3.5" /></button>
-              <span className="w-6 text-center text-sm font-bold">{qty}</span>
+            <div className="flex items-center gap-1.5 bg-stone-100 rounded-full p-0.5">
+              <button onClick={() => onDecrement(item)} className="w-7 h-7 rounded-full bg-white shadow-xs hover:bg-stone-50 flex items-center justify-center cursor-pointer transition-colors"><Minus className="w-3.5 h-3.5" /></button>
+              <span className="w-5 text-center text-sm font-bold">{qty}</span>
               <button onClick={() => onQuickAdd(item)} className="w-7 h-7 rounded-full bg-[var(--p)] hover:bg-[var(--p-dark)] text-[var(--p-text)] flex items-center justify-center cursor-pointer transition-colors"><Plus className="w-3.5 h-3.5" /></button>
             </div>
           ) : (
-            <button onClick={() => onQuickAdd(item)} className="px-3 py-1.5 bg-[var(--p)] text-[var(--p-text)] text-xs sm:text-sm font-bold rounded-full hover:bg-[var(--p-dark)] transition-colors duration-200 cursor-pointer">Add to Cart</button>
+            <button onClick={() => onQuickAdd(item)} className="px-3.5 py-1.5 bg-[var(--p)] text-[var(--p-text)] text-xs sm:text-sm font-bold rounded-full hover:bg-[var(--p-dark)] transition-colors duration-200 cursor-pointer shadow-xs">Add to Cart</button>
           )}
         </div>
       </div>
